@@ -1,0 +1,18 @@
+# Golden set for arXiv 2005.11401 — "Retrieval-Augmented Generation for
+# Knowledge-Intensive NLP Tasks" (Lewis et al., 2020).
+#
+# Index it first:  python cli.py add 2005.11401
+# Then run:        python cli.py eval evals/rag_paper.jsonl
+#
+# A chunk counts as relevant when it contains any string in "expect"
+# (case-insensitive). Keep these short and distinctive so they survive a
+# change in chunk size — the point is to measure retrieval, not to pin the
+# chunker in place.
+{"question": "What problem does retrieval-augmented generation solve?", "expect": ["knowledge-intensive", "parametric memory"], "note": "core motivation"}
+{"question": "What are the two RAG model variants?", "expect": ["RAG-Sequence", "RAG-Token"], "note": "the paper's central architectural split"}
+{"question": "What retriever does RAG use?", "expect": ["DPR", "Dense Passage Retriever", "dense passage"], "note": "retriever component"}
+{"question": "What generator model does RAG use?", "expect": ["BART"], "note": "generator component"}
+{"question": "What is used as the non-parametric memory?", "expect": ["Wikipedia", "dense vector index"], "note": "knowledge source"}
+{"question": "How is the retriever indexed for fast search?", "expect": ["MIPS", "maximum inner product"], "note": "retrieval mechanism"}
+{"question": "Which open-domain question answering benchmarks were evaluated?", "expect": ["Natural Questions", "TriviaQA", "WebQuestions"], "note": "multi-fact recall"}
+{"question": "Does RAG generate more factual text than a purely parametric model?", "expect": ["factual", "specific and diverse"], "note": "headline result"}
